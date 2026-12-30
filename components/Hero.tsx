@@ -64,7 +64,7 @@ export default function Hero() {
           <p className="mt-5 max-w-[34rem] text-soft">
             {intro.status}. {intro.openTo}
           </p>
-          <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p className="mt-8 flex flex-wrap gap-3">
             <a href="#work" className="btn btn-solid">
               <Icon name="down" />
               See my work
@@ -73,6 +73,8 @@ export default function Hero() {
               <Icon name="file" />
               Read my CV
             </a>
+          </p>
+          <p className="mt-4 flex gap-x-7">
             <a href={GITHUB} target="_blank" rel="noopener" className="link icon-link py-2">
               <Icon name="github" />
               GitHub
