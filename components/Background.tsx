@@ -1,22 +1,22 @@
-import { education, experience, skills, type Entry } from "@/lib/content";
+import Reveal from "@/components/Reveal";
+import { education, experience, profile, skills, type Entry } from "@/lib/content";
 
-function Timeline({ title, entries }: { title: string; entries: Entry[] }) {
+function Timeline({ title, entries }: { title?: string; entries: Entry[] }) {
   return (
-    <div className="mb-16">
-      <h3 className="mb-6 text-2xl font-bold">{title}</h3>
+    <div className={title ? "mt-16" : "mt-12"}>
+      {title && <h3 className="mb-6 text-2xl font-bold sm:text-3xl">{title}</h3>}
       <ol>
         {entries.map((e) => (
-          <li
-            key={e.title + e.place}
-            className="grid gap-x-10 gap-y-1 border-t border-line py-6 md:grid-cols-[11rem_1fr]"
-          >
-            <p className="text-soft">{e.when}</p>
-            <div>
-              <h4 className="text-lg font-semibold">
-                {e.title}, <span className="font-normal">{e.place}</span>
-              </h4>
-              <p className="mt-1.5 max-w-[65ch]">{e.text}</p>
-            </div>
+          <li key={e.title + e.place}>
+            <Reveal className="grid gap-x-10 gap-y-1 border-t border-line py-7 md:grid-cols-[11rem_1fr]">
+              <p className="text-soft">{e.when}</p>
+              <div>
+                <h4 className="text-xl font-semibold">
+                  {e.title}, <span className="font-normal">{e.place}</span>
+                </h4>
+                <p className="mt-2 max-w-[65ch]">{e.text}</p>
+              </div>
+            </Reveal>
           </li>
         ))}
       </ol>
@@ -26,38 +26,26 @@ function Timeline({ title, entries }: { title: string; entries: Entry[] }) {
 
 export default function Background() {
   return (
-    <section
-      id="background"
-      aria-labelledby="background-title"
-      className="border-t border-line py-20"
-    >
+    <section id="experience" aria-labelledby="experience-title" className="bg-surface py-24">
       <div className="wrap">
-        <h2 id="background-title" className="text-4xl font-bold sm:text-5xl">
-          Background
+        <h2 id="experience-title" className="text-4xl font-bold sm:text-6xl">
+          Experience
         </h2>
-        <p className="mb-14 mt-5 max-w-[60ch] text-lg">
-          I had never written a line of code before my first C++ course at
-          university. Since then I have built software with teams, worked as an
-          intern twice, and started teaching other students. Next, I want to
-          go deeper through a master&apos;s degree and build tools that work for
-          people in Ethiopia.
-        </p>
+        <p className="mt-7 max-w-[62ch] text-lg sm:text-xl sm:leading-relaxed">{profile}</p>
 
-        <Timeline title="Experience" entries={experience} />
-        <Timeline title="Education" entries={education} />
+        <Timeline entries={experience} />
 
-        <h3 className="mb-6 text-2xl font-bold">What I use</h3>
-        <dl>
+        <h3 className="mb-6 mt-16 text-2xl font-bold sm:text-3xl">Skills</h3>
+        <dl className="grid gap-x-14 md:grid-cols-2">
           {skills.map((s) => (
-            <div
-              key={s.group}
-              className="grid gap-x-10 border-t border-line py-3.5 md:grid-cols-[11rem_1fr]"
-            >
-              <dt className="text-soft">{s.group}</dt>
-              <dd>{s.items}</dd>
+            <div key={s.group} className="border-t border-line py-4">
+              <dt className="font-semibold">{s.group}</dt>
+              <dd className="mt-0.5">{s.items}</dd>
             </div>
           ))}
         </dl>
+
+        <Timeline title="Education" entries={education} />
       </div>
     </section>
   );

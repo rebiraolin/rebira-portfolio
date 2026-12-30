@@ -5,99 +5,128 @@ export const GITHUB = "https://github.com/rebiraolin";
 export const LINKEDIN = "https://www.linkedin.com/in/rebira-oli/";
 export const CV = "/resume.pdf";
 
+export const intro = {
+  lead: "I'm a software engineer who works on backend systems, web applications and machine learning. I finished two internships in 2026 and lead the Django track at GDG On Campus AASTU.",
+  status: "Final-year student in Addis Ababa, graduating June 2027",
+  openTo: "Open to software and machine learning jobs, internships and master's programs.",
+};
+
 export type FigureName =
-  | "path"
-  | "amharic"
   | "review"
-  | "contrastive";
+  | "birr"
+  | "platform"
+  | "answer"
+  | "clusters"
+  | "bars";
+
+export interface ProjectLink {
+  href: string;
+  label: string;
+}
 
 export interface Project {
+  id: string;
   title: string;
   kind: string;
   when: string;
   text: string;
+  /* The part worth remembering: a result, or what Rebira did. */
+  point: string;
   tools: string;
-  figure?: FigureName;
-  link?: { href: string; label: string };
-  demo?: string;
+  figure: FigureName;
+  demo?: ProjectLink;
+  code?: ProjectLink;
+  /* Shown when there is no code to link yet. */
   note?: string;
 }
 
-export const featured = {
-  title: "Did the black market see the birr's fall coming?",
-  kind: "Data analysis and machine learning, personal research",
-  when: "2026",
-  parts: [
-    {
-      label: "The question",
-      text: "For years a dollar had two prices in Ethiopia, the bank's and the black market's. In 2017 and 2024 the bank's price suddenly jumped. I wanted to know whether the black market showed it first.",
-    },
-    {
-      label: "What I found",
-      text: "It showed how big the jump would be. In June 2024 the black market was at 115 birr, and two weeks after the July jump the bank was at 109. It did not show when. Two AI models could not clearly beat a simple rule, and neither warned in the week before.",
-    },
-    {
-      label: "What I learned",
-      text: "My first version claimed the model saw the change coming. A code review showed its answers looked at past days instead of future ones. I corrected it, tested it again and wrote the mistake into the project.",
-    },
-  ],
-  tools: "Python, pandas, scikit-learn, Streamlit",
-  link: {
-    href: "https://github.com/rebiraolin/ethiopia-fx-analysis",
-    label: "Read the code",
-  },
-  demo: "https://ethiopia-fx-analysis.streamlit.app",
-};
+const repo = (name: string): ProjectLink => ({
+  href: `${GITHUB}/${name}`,
+  label: "Code on GitHub",
+});
 
-/* What I am working on now. Shown first. */
-export const current: Project[] = [
-  {
-    title: "Multilingual Patient Portal",
-    kind: "Final-year project, team of five",
-    when: "2026 to 2027, in design",
-    text: "In one Addis Ababa study, only 62% of patients correctly knew their diagnosis when they left. We are designing a portal for people with diabetes or high blood pressure. AI drafts a simple explanation of the visit, and a clinician must approve it before the patient can read, hear or print it. It will support English, Amharic and Afaan Oromo. Medicine names, doses and dates are copied from the record, never written by AI. We plan to test whether people understand these explanations better than a standard template.",
-    tools: "Planned: React, PostgreSQL, HL7 FHIR, LLM with retrieval (RAG)",
-    figure: "review",
-  },
-];
-
-/* Finished work, newest first. */
+/* Order: current work, then the strongest, then smaller pieces. */
 export const projects: Project[] = [
   {
-    title: "Skill Management System",
-    kind: "Software, MMCY internship, team of two",
-    when: "Jul to Oct 2026",
-    text: "An internal platform that shows employees which skills they have, what a target role still needs, and what to learn next. It works on a graph of 379 skills and their prerequisites. Résumés are parsed into a profile that the employee checks before anything is saved.",
-    tools: "React, FastAPI, Supabase, PostgreSQL, D3",
-    figure: "path",
-    demo: "https://skill-management-system-zeta.vercel.app",
-    link: { href: "https://github.com/rebiraolin/skill-management-system", label: "Read the code" },
+    id: "portal",
+    title: "Multilingual Patient Portal",
+    kind: "Final-year project, team of five",
+    when: "In design, 2026 to 2027",
+    text: "In one Addis Ababa study, only 62% of patients correctly knew their diagnosis when they left. We are designing a portal that explains a visit in English, Amharic or Afaan Oromo to people with diabetes or high blood pressure.",
+    point:
+      "AI drafts the explanation, but a clinician must approve it before the patient sees it. Medicine names, doses and dates are copied from the record, never written by AI.",
+    tools: "Planned: React, PostgreSQL, HL7 FHIR, LLM with retrieval (RAG)",
+    figure: "review",
+    note: "In design, so there is no code yet",
   },
   {
+    id: "fx",
+    title: "Did the black market see the birr's fall coming?",
+    kind: "Data analysis and machine learning",
+    when: "2026",
+    text: "For years a dollar had two prices in Ethiopia, the bank's and the black market's. I tested whether the black market warned before the bank's price jumped in 2017 and 2024.",
+    point:
+      "It showed how big the jump would be, but not when. Two AI models could not clearly beat a simple rule. A code review also caught an error in my first version, and I corrected it openly.",
+    tools: "Python, pandas, scikit-learn, Streamlit",
+    figure: "birr",
+    demo: { href: "https://ethiopia-fx-analysis.streamlit.app", label: "Open the dashboard" },
+    code: repo("ethiopia-fx-analysis"),
+  },
+  {
+    id: "skills",
+    title: "Skill Management System",
+    kind: "MMCY internship, team of two",
+    when: "Jul to Oct 2026",
+    text: "A web platform that shows employees what a target role still needs and what to learn next. The training team sees which skills the whole company is short of.",
+    point:
+      "Skills are stored as a graph of 379 skills and what each one depends on, so the learning order makes sense. The demo needs no account.",
+    tools: "React, FastAPI, Supabase, PostgreSQL, D3",
+    figure: "platform",
+    demo: { href: "https://skill-management-system-zeta.vercel.app", label: "Try the live demo" },
+    code: repo("skill-management-system"),
+  },
+  {
+    id: "course",
+    title: "AI Course Assistant",
+    kind: "Software component design, team of six",
+    when: "2026",
+    text: "Answers students' questions from their own course PDFs and shows the page each answer came from. The search, the language model and the tools can each be swapped without changing the code.",
+    point:
+      "I built the part that writes the answers: it shows the page behind an answer, calls tools, and moves to another language model when one fails.",
+    tools: "Python, FastAPI, Docker, PostgreSQL, Qdrant, Redis, MCP",
+    figure: "answer",
+    code: repo("course-assistant"),
+  },
+  {
+    id: "contrastive",
     title: "Contrastive Learning on MNIST",
     kind: "Machine learning",
     when: "2026",
-    text: "How well can a network learn to see digits without labels? I changed the temperature, the augmentation and the projection head one at a time, and compared the results.",
+    text: "Can a network learn to tell digits apart without being told which is which? I trained one on pairs of changed images and tested three design choices.",
+    point: "Accuracy went from 94.6% to 98.0% across the four setups.",
     tools: "PyTorch",
-    figure: "contrastive",
-    link: {
-      href: "https://github.com/rebiraolin/contrastive-learning-mnist",
-      label: "Read the code",
+    figure: "clusters",
+    demo: {
+      href: "https://colab.research.google.com/github/rebiraolin/contrastive-learning-mnist/blob/main/contrastive_learning_mnist.ipynb",
+      label: "Run it in Colab",
     },
+    code: repo("contrastive-learning-mnist"),
   },
   {
+    id: "amharic",
     title: "Amharic News Classifier",
-    kind: "Machine learning",
+    kind: "iCog Labs internship",
     when: "2026",
-    text: "A Naive Bayes classifier written from scratch in NumPy, including the Amharic tokenizer and every metric. It learned from about 40,000 articles and was tested on 10,102 it had not seen.",
+    text: "Sorts Amharic news into six topics. I wrote the tokenizer, the Naive Bayes classifier and every metric from scratch in NumPy.",
+    point: "76.3% accuracy on 10,102 articles it had not seen.",
     tools: "Python, NumPy",
-    figure: "amharic",
-    link: {
-      href: "https://github.com/rebiraolin/amharic-naive-bayes",
-      label: "Read the code",
-    },
+    figure: "bars",
+    code: repo("amharic-naive-bayes"),
   },
 ];
+
+export const profile =
+  "Two internships, a teaching role and university research, all alongside my degree.";
 
 export interface Entry {
   when: string;
@@ -123,11 +152,11 @@ export const experience: Entry[] = [
     when: "Aug to Dec 2026",
     title: "AI/ML Engineer Intern",
     place: "iCog Labs",
-    text: "Built and presented the Amharic news classifier. Extended a Mindplex AI agent to answer questions about football clubs, using local models. Tested the Mindplex mobile app and reported sign-in and privacy issues.",
+    text: "Trained sparse autoencoders to study what happens inside GPT-2, and wrote the research report. Built an Amharic news classifier from scratch, and an MCP server and client that turn error logs into incident tickets. For the Mindplex team, I gave their AI agent a football skill and tested their mobile app, reporting sign-in and privacy bugs.",
   },
   {
     when: "Jul to Oct 2026",
-    title: "Software Developer Intern",
+    title: "Software Development Intern",
     place: "MMCY",
     text: "Worked full-time with one teammate to build and deploy the skill management platform, and presented prototypes to our supervisor.",
   },
@@ -165,6 +194,6 @@ export const skills: { group: string; items: string }[] = [
     items: "Django, Django REST Framework, FastAPI, Node.js, Express, PostgreSQL, MongoDB",
   },
   { group: "Frontend", items: "React, Next.js, Tailwind CSS" },
-  { group: "Tools", items: "Git, Docker, Linux, pytest, Postman, Supabase" },
+  { group: "Tools", items: "Git, GitHub Actions, Docker, Linux, pytest, Postman, Supabase" },
   { group: "Spoken", items: "English (IELTS 7.5), Amharic, Afaan Oromo" },
 ];

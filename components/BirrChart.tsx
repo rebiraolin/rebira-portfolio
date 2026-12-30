@@ -40,8 +40,8 @@ export default function BirrChart() {
   };
 
   return (
-    <figure>
-      <p className="wrap mb-3 text-soft" aria-hidden>
+    <div>
+      <p className="mb-3 text-soft" aria-hidden>
         <span className="font-semibold text-ink">
           1 US dollar = {BIRR_PER_USD[i].toFixed(2)} birr
         </span>{" "}
@@ -57,7 +57,7 @@ export default function BirrChart() {
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="none"
-          className="block h-[clamp(11rem,34vh,20rem)] w-full overflow-visible"
+          className="block h-56 sm:h-64 w-full overflow-visible"
           role="img"
           aria-label="Line chart of the official price of one US dollar in Ethiopian birr. It rises slowly from 22 birr in January 2017 to 58 birr in July 2024, then jumps past 100 within two weeks and reaches 158 birr in April 2026."
         >
@@ -118,14 +118,10 @@ export default function BirrChart() {
           </span>
         ))}
       </div>
-      <figcaption className="wrap mt-3 max-w-none text-sm text-soft">
-        The official birr rate, 2017 to 2026. Data: World
-        Food Programme and Trading Economics. My{" "}
-        <a href="#fx" className="link">
-          main project
-        </a>{" "}
-        asks whether the black market saw it coming.
-      </figcaption>
-    </figure>
+      <p className="mt-3 text-sm text-soft">
+        The official rate, 2017 to 2026. Move over the line to read it. Data:
+        World Food Programme and Trading Economics.
+      </p>
+    </div>
   );
 }

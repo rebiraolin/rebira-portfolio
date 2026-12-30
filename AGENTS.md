@@ -14,5 +14,5 @@ Single-page personal portfolio. Next.js 16 (App Router) + React 19 + Tailwind CS
 - Colour tokens are CSS variables in `app/globals.css`, mapped to Tailwind names (`bg-paper`, `text-soft`, `border-line`, `text-green`, `bg-sun`). Yellow (`sun`) only marks the one thing that matters in a view, and never colours text.
 - Light and dark are set by `data-theme` on `<html>`; the inline script in `app/layout.tsx` picks it before first paint.
 - Fonts come from `next/font` and their variables must stay on `<html>`, or they stop applying.
-- `components/BirrChart.tsx` holds the only animation. Keep it that way and respect reduced motion.
+- Motion: `Reveal` marks a block as seen once, and `globals.css` plays it. Animate only opacity, transform and clip-path, play once, and respect reduced motion.
 - `Contact.tsx` opens Gmail or the email app. There is no backend.

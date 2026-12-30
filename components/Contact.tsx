@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Icon from "@/components/Icon";
 import { EMAIL, GITHUB, LINKEDIN } from "@/lib/content";
 
 const encode = encodeURIComponent;
@@ -52,20 +53,21 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="border-t border-line bg-surface py-20"
+      className="py-24"
     >
       <div className="wrap grid gap-x-16 gap-y-12 md:grid-cols-[1fr_1.35fr]">
         <div>
-          <h2 id="contact-title" className="text-4xl font-bold sm:text-5xl">
+          <h2 id="contact-title" className="text-4xl font-bold sm:text-6xl">
             Contact
           </h2>
           <p className="mt-5 max-w-[40ch] text-lg">
-            I&apos;m happy to talk about research, study opportunities or
-            working together.
+            Write to me about a job, an internship, a master&apos;s program
+            or a project.
           </p>
           <ul className="mt-6 space-y-1">
             <li className="flex flex-wrap items-center gap-x-4">
-              <a href={`mailto:${EMAIL}`} className="link break-all py-2">
+              <a href={`mailto:${EMAIL}`} className="link icon-link break-all py-2">
+                <Icon name="mail" />
                 {EMAIL}
               </a>
               <button type="button" onClick={copyAddress} className="link cursor-pointer py-2">
@@ -73,12 +75,14 @@ export default function Contact() {
               </button>
             </li>
             <li>
-              <a href={LINKEDIN} target="_blank" rel="noopener" className="link inline-block py-2">
+              <a href={LINKEDIN} target="_blank" rel="noopener" className="link icon-link py-2">
+                <Icon name="linkedin" />
                 LinkedIn
               </a>
             </li>
             <li>
-              <a href={GITHUB} target="_blank" rel="noopener" className="link inline-block py-2">
+              <a href={GITHUB} target="_blank" rel="noopener" className="link icon-link py-2">
+                <Icon name="github" />
                 GitHub
               </a>
             </li>

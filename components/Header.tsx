@@ -15,7 +15,7 @@ function toggleTheme() {
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-paper">
+    <header className="sticky top-0 z-10 bg-deep text-white">
       <nav
         aria-label="Main"
         className="wrap flex min-h-16 items-center justify-between gap-4"
@@ -26,17 +26,17 @@ export default function Header() {
         <ul className="flex items-center gap-1 text-[0.95rem] sm:gap-3">
           {[
             ["Work", "#work"],
-            ["Background", "#background"],
+            ["Experience", "#experience"],
             ["Contact", "#contact"],
           ].map(([label, href]) => (
-            <li key={href} className={href === "#background" ? "hidden sm:block" : ""}>
-              <a href={href} className="block px-2 py-2.5 hover:text-green">
+            <li key={href} className={href === "#experience" ? "hidden sm:block" : ""}>
+              <a href={href} className="block px-2 py-2.5 hover:text-sun">
                 {label}
               </a>
             </li>
           ))}
           <li>
-            <a href={CV} target="_blank" rel="noopener" className="block px-2 py-2.5 hover:text-green">
+            <a href={CV} target="_blank" rel="noopener" className="block px-2 py-2.5 hover:text-sun">
               CV
             </a>
           </li>
@@ -45,7 +45,7 @@ export default function Header() {
               type="button"
               onClick={toggleTheme}
               aria-label="Switch between light and dark"
-              className="grid size-11 cursor-pointer place-items-center rounded hover:text-green"
+              className="grid size-11 cursor-pointer place-items-center rounded hover:text-sun"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
                 <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="1.75" />

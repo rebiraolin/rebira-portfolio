@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
-/* Colours: one green for ink and links, one yellow that only marks what matters. */
+/* Colours: deep green carries the page, yellow marks what matters, and each
+   project sits on its own panel colour. */
 :root {
-  --paper: #f2f5f0;
+  --paper: #f7f9f5;
+  --deep: #0b3d2c;
+  --sky: #cfe6f1;
+  --coral: #ffc9b8;
+  --sand: #f6e2a6;
+  --mint: #cdebd6;
   --surface: #ffffff;
   --ink: #13211b;
   --soft: #4a5a51;
@@ -15,6 +21,11 @@
 
 [data-theme="dark"] {
   --paper: #0f1613;
+  --deep: #0a2e22;
+  --sky: #1d3a47;
+  --coral: #57301f;
+  --sand: #45391a;
+  --mint: #1d4030;
   --surface: #161f1a;
   --ink: #eaf0ea;
   --soft: #a5b4aa;
@@ -34,6 +45,7 @@
   --color-green: var(--green);
   --color-on-green: var(--on-green);
   --color-sun: var(--sun);
+  --color-deep: var(--deep);
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-body: var(--font-plex), system-ui, sans-serif;
 }
@@ -73,7 +85,7 @@ h3 {
 }
 
 .wrap {
-  max-width: 70rem;
+  max-width: 76rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
@@ -84,6 +96,11 @@ h3 {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 .link:hover {
   text-decoration-thickness: 2px;
 }
@@ -91,16 +108,21 @@ h3 {
 .btn {
   display: inline-flex;
   align-items: center;
+  gap: 0.6rem;
   min-height: 2.875rem;
   padding: 0.5rem 1.25rem;
   border: 1.5px solid var(--green);
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--green);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
 }
 .btn:hover {
   background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+.btn:active {
+  transform: translateY(1px);
 }
 .btn-solid {
   background: var(--green);
@@ -122,12 +144,203 @@ h3 {
   border-color: var(--soft);
 }
 
-/* The one animation: the birr line is drawn once, then the label appears. */
-.chart-line {
-  animation: draw 2.4s cubic-bezier(0.45, 0, 0.25, 1) both;
+/* Dark areas in both themes: the same names, lighter inks. */
+.hero,
+.panel-deep {
+  --ink: #f4f8f1;
+  --soft: #b6cec1;
+  --line: #2f5f4c;
+  --green: var(--sun);
+  --on-green: #13211b;
+  background: var(--deep);
+  color: var(--ink);
 }
-.chart-note {
-  animation: appear 0.5s 2.1s ease-out both;
+
+.hero {
+  overflow: clip;
+}
+
+/* Hero cards: three real projects in a loose stack. */
+.cards {
+  position: relative;
+  aspect-ratio: 1 / 0.86;
+  max-width: 36rem;
+  width: 100%;
+  margin-inline: auto;
+}
+.card {
+  position: absolute;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.35);
+  transform: rotate(var(--turn));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:hover,
+.card:focus-visible {
+  transform: rotate(0deg) translateY(-0.5rem);
+  z-index: 3;
+}
+.card-a {
+  --turn: 2deg;
+  inset: 0 0 auto 8%;
+}
+.card-b {
+  --turn: -4deg;
+  left: 0;
+  bottom: 0;
+  width: 53%;
+  padding: 1.1rem 1.25rem;
+  background: var(--sun);
+  color: #13211b;
+  z-index: 1;
+}
+.card-c {
+  --turn: 3deg;
+  right: 0;
+  bottom: 5%;
+  width: 43%;
+  padding: 1.1rem 1.25rem;
+  background: #ffffff;
+  color: #13211b;
+  z-index: 2;
+}
+.card-line {
+  stroke-dasharray: 1;
+}
+.card mark {
+  padding-inline: 0.25rem;
+  background: var(--sun);
+  color: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .cards {
+    aspect-ratio: 1 / 0.98;
+  }
+  .card-b,
+  .card-c {
+    padding: 0.8rem 0.9rem;
+    line-height: 1.35;
+  }
+  .card-c {
+    width: 46%;
+  }
+}
+
+/* Project panels */
+.panel {
+  display: grid;
+  align-items: center;
+  min-height: 22rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border-radius: 14px;
+}
+.panel-sky {
+  background: var(--sky);
+}
+.panel-coral {
+  background: var(--coral);
+}
+.panel-sand {
+  background: var(--sand);
+}
+.panel-mint {
+  --dot-1: var(--green);
+  --dot-2: #f5b921;
+  --dot-3: #e2572f;
+  --dot-4: #2b7ea6;
+  --dot-5: var(--ink);
+  background: var(--mint);
+}
+
+/* Motion. Everything plays once, and only where it helps: the hero cards
+   arrive, then each project's picture plays when it is first seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero-text > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .card {
+    animation: deal 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  }
+  .card-a {
+    animation-delay: 0.25s;
+  }
+  .card-b {
+    animation-delay: 0.45s;
+  }
+  .card-c {
+    animation-delay: 0.65s;
+  }
+  .card-line {
+        animation: trace 1.8s 0.9s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+
+  .js .reveal:not([data-seen]) {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  .js .reveal {
+    transition: opacity 0.6s ease-out, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .js .reveal:not([data-seen]) :is(.step, .bar, .dot, .chart-line, .chart-note) {
+    animation: none;
+  }
+  .js [data-seen] .step {
+    animation: rise 0.55s calc(0.25s + var(--i) * 0.3s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .js [data-seen] .bar {
+    transform-origin: left;
+    animation: grow 1s calc(0.3s + var(--i) * 0.25s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .js [data-seen] .dot {
+    animation: gather 1.8s 0.6s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  }
+  .js [data-seen] .chart-line {
+    animation: draw 2.2s 0.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+  .js [data-seen] .chart-note {
+    animation: appear 0.5s 2.2s ease-out backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(6rem) rotate(0deg);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes gather {
+  from {
+    transform: translate(var(--dx), var(--dy));
+  }
 }
 @keyframes draw {
   from {
@@ -147,8 +360,8 @@ h3 {
   html {
     scroll-behavior: auto;
   }
-  .chart-line,
-  .chart-note {
-    animation: none;
+  .card,
+  .btn {
+    transition: none;
   }
 }

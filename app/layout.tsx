@@ -15,9 +15,9 @@ const plex = IBM_Plex_Sans({
   display: "swap",
 });
 
-const title = "Rebira Oli Negassa | Software and machine learning";
+const title = "Rebira Oli Negassa | Software engineer";
 const description =
-  "Final-year software engineering student at AASTU in Addis Ababa, working on machine learning and backend software.";
+  "Software engineer in Addis Ababa working on backend systems, web applications and machine learning. See projects, live demos and code.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rebira-portfolio.vercel.app"),
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 /* Sets the theme before the first paint, so the page never flashes. */
-const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
   children,
