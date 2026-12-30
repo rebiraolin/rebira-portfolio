@@ -20,6 +20,7 @@ export interface Project {
   tools: string;
   figure?: FigureName;
   link?: { href: string; label: string };
+  demo?: string;
   note?: string;
 }
 
@@ -54,10 +55,11 @@ export const projects: Project[] = [
     title: "Skill Management System",
     kind: "Software, MMCY internship, team of two",
     when: "Jul to Oct 2026",
-    text: "An internal platform that shows employees which skills they have, what a target role still needs, and what to learn next. It works on a graph of 300+ skills and their prerequisites. Résumés are parsed into a profile that the employee checks before anything is saved.",
+    text: "An internal platform that shows employees which skills they have, what a target role still needs, and what to learn next. It works on a graph of 379 skills and their prerequisites. Résumés are parsed into a profile that the employee checks before anything is saved.",
     tools: "React, FastAPI, Supabase, PostgreSQL, D3",
     figure: "path",
-    note: "Private code",
+    demo: "https://skill-management-system-zeta.vercel.app",
+    link: { href: "https://github.com/rebiraolin/skill-management-system", label: "Read the code" },
   },
   {
     title: "Amharic News Classifier",

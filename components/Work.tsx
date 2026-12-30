@@ -57,6 +57,11 @@ export default function Work() {
               <p className="mt-4 max-w-[60ch]">{p.text}</p>
               <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                 <span className="text-soft">{p.tools}</span>
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noopener" className="link">
+                    Try the demo<span className="sr-only"> of {p.title}</span>
+                  </a>
+                )}
                 <CodeLink project={p} />
               </p>
             </div>
