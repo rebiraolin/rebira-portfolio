@@ -52,7 +52,7 @@ function Amharic() {
 }
 
 function Review() {
-  const steps = ["Visit record", "Draft in the patient's language", "Clinician checks it", "Patient reads it"];
+  const steps = ["Visit record", "AI drafts an explanation", "Clinician approves it", "Patient reads, hears or prints it"];
   return (
     <ol className="space-y-2">
       {steps.map((s, i) => (

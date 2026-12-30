@@ -77,8 +77,8 @@ export const projects: Project[] = [
     title: "Multilingual Patient Portal",
     kind: "Final-year project, team of five",
     when: "2026 to 2027, in design",
-    text: "Patients often leave a clinic unsure of what they were told. This portal will draft an explanation in English, Amharic or Afaan Oromo, and a clinician will check it before the patient reads it.",
-    tools: "LLM, retrieval (RAG), HL7 FHIR",
+    text: "In one Addis Ababa study, only 62% of patients correctly knew their diagnosis when they left. We are designing a portal for people with diabetes or high blood pressure. AI drafts a simple explanation of the visit, and a clinician must approve it before the patient can read, hear or print it. It will support English, Amharic and Afaan Oromo. Medicine names, doses and dates are copied from the record, never written by AI. We plan to test whether people understand these explanations better than a standard template.",
+    tools: "Planned: React, PostgreSQL, HL7 FHIR, LLM with retrieval (RAG)",
     figure: "review",
   },
   {
