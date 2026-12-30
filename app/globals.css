@@ -1,310 +1,154 @@
 @import "tailwindcss";
 
-/* ═══════════════════════════════════════════════════════════════════
-   DESIGN SYSTEM — CSS Variables
-   ═══════════════════════════════════════════════════════════════════ */
+/* Colours: one green for ink and links, one yellow that only marks what matters. */
 :root {
-  /* Backgrounds */
-  --bg-primary: #080b12;
-  --bg-secondary: #0d1117;
-  --bg-card: #131a24;
-
-  /* Accent palette */
-  --accent-primary: #00c2ff;
-  --accent-secondary: #8b5cf6;
-  --accent-glow-cyan: rgba(0, 194, 255, 0.12);
-  --accent-glow-violet: rgba(139, 92, 246, 0.12);
-
-  /* Text */
-  --text-primary: #e2e8f0;
-  --text-muted: #64748b;
-  --text-subtle: #94a3b8;
-
-  /* Borders */
-  --border-default: rgba(0, 194, 255, 0.1);
-  --border-hover: rgba(0, 194, 255, 0.35);
-
-  /* Gradient */
-  --gradient: linear-gradient(135deg, #00c2ff 0%, #8b5cf6 100%);
-
-  /* Fonts (set by next/font in layout.tsx) */
-  --font-display: var(--font-syne), "Syne", sans-serif;
-  --font-body: var(--font-dm-sans), "DM Sans", sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+  --paper: #f2f5f0;
+  --surface: #ffffff;
+  --ink: #13211b;
+  --soft: #4a5a51;
+  --line: #d0d9cf;
+  --green: #0c6a45;
+  --on-green: #ffffff;
+  --sun: #f5b921;
+  color-scheme: light;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   BASE RESET
-   ═══════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --paper: #0f1613;
+  --surface: #161f1a;
+  --ink: #eaf0ea;
+  --soft: #a5b4aa;
+  --line: #2a382f;
+  --green: #66cc9c;
+  --on-green: #0f1613;
+  --sun: #f5b921;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-green: var(--green);
+  --color-on-green: var(--on-green);
+  --color-sun: var(--sun);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-plex), system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
-}
-
-* {
-  cursor: none !important;
+  scroll-padding-top: 5rem;
+  background: var(--paper);
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plex), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-code, .mono, .tag {
-  font-family: var(--font-mono);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   SELECTION
-   ═══════════════════════════════════════════════════════════════════ */
 ::selection {
-  background-color: rgba(0, 194, 255, 0.25);
-  color: var(--text-primary);
+  background: var(--sun);
+  color: #13211b;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   SCROLLBAR
-   ═══════════════════════════════════════════════════════════════════ */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--accent-secondary);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   UTILITY — Gradient Text
-   ═══════════════════════════════════════════════════════════════════ */
-.gradient-text {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.wrap {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   UTILITY — Card Glow
-   ═══════════════════════════════════════════════════════════════════ */
-.card-glow {
-  background: var(--bg-card);
-  border: 1px solid var(--border-default);
-  border-radius: 0.75rem;
-  transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+.link {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
 }
 
-.card-glow:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 16px 40px rgba(0, 194, 255, 0.08);
-  transform: translateY(-6px);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   UTILITY — Skill Pill
-   ═══════════════════════════════════════════════════════════════════ */
-.skill-pill {
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.3rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-subtle);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-default);
-  border-radius: 9999px;
-  position: relative;
-  overflow: hidden;
-  transition: color 0.3s, border-color 0.3s;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid var(--green);
+  border-radius: 4px;
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+.btn-solid {
+  background: var(--green);
+  color: var(--on-green);
+}
+.btn-solid:hover {
+  background: color-mix(in srgb, var(--green) 86%, var(--ink));
 }
 
-.skill-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--gradient);
-  opacity: 0.12;
-  transform: translateX(-100%);
-  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
-  border-radius: inherit;
+.field {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.field:hover {
+  border-color: var(--soft);
 }
 
-.skill-pill:hover {
-  color: var(--text-primary);
-  border-color: var(--border-hover);
+/* The one animation: the birr line is drawn once, then the label appears. */
+.chart-line {
+  animation: draw 2.4s cubic-bezier(0.45, 0, 0.25, 1) both;
 }
-
-.skill-pill:hover::before {
-  transform: translateX(0);
+.chart-note {
+  animation: appear 0.5s 2.1s ease-out both;
 }
-
-/* ═══════════════════════════════════════════════════════════════════
-   UTILITY — Section Ghost Number
-   ═══════════════════════════════════════════════════════════════════ */
-.section-ghost-number {
-  position: absolute;
-  top: -0.5rem;
-  left: -0.5rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(4rem, 8vw, 6rem);
-  line-height: 1;
-  color: var(--text-primary);
-  opacity: 0.035;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
+@keyframes draw {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
 }
-
-/* ═══════════════════════════════════════════════════════════════════
-   CUSTOM CURSOR
-   ═══════════════════════════════════════════════════════════════════ */
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  background-color: var(--accent-primary);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.15s;
-}
-
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid var(--accent-secondary);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, opacity 0.15s;
-}
-
-.cursor-ring.cursor-grow {
-  transform: translate(-50%, -50%) scale(1.8) !important;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES — Hero Ambient Blobs
-   ═══════════════════════════════════════════════════════════════════ */
-@keyframes driftA {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25%      { transform: translate(30px, -20px) scale(1.05); }
-  50%      { transform: translate(-20px, 15px) scale(0.95); }
-  75%      { transform: translate(15px, 25px) scale(1.02); }
-}
-
-@keyframes driftB {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25%      { transform: translate(-25px, 20px) scale(0.97); }
-  50%      { transform: translate(30px, -15px) scale(1.04); }
-  75%      { transform: translate(-10px, -30px) scale(0.98); }
-}
-
-.ambient-1 {
-  animation: driftA 14s ease-in-out infinite;
-}
-
-.ambient-2 {
-  animation: driftB 18s ease-in-out infinite;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES — Cursor Blink
-   ═══════════════════════════════════════════════════════════════════ */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES — Fade In Up
-   ═══════════════════════════════════════════════════════════════════ */
-@keyframes fadeInUp {
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease forwards;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES — Pulse (for status indicators)
-   ═══════════════════════════════════════════════════════════════════ */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4); }
-  50%      { opacity: 0.8; box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
-}
-
-.pulse-dot {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES — SVG Line Draw
-   ═══════════════════════════════════════════════════════════════════ */
-@keyframes drawLine {
-  to {
-    stroke-dashoffset: 0;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   KEYFRAMES — Rotate (for Hero geometric)
-   ═══════════════════════════════════════════════════════════════════ */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-.rotate-slow {
-  animation: spin-slow 20s linear infinite;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   GRADIENT BORDER (for cards with gradient stroke effect)
-   ═══════════════════════════════════════════════════════════════════ */
-.gradient-border-left {
-  border-left: 4px solid transparent;
-  border-image: var(--gradient) 1;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   GRID BACKGROUND PATTERN
-   ═══════════════════════════════════════════════════════════════════ */
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(0, 194, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 194, 255, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+  .chart-line,
+  .chart-note {
+    animation: none;
+  }
 }

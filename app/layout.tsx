@@ -1,74 +1,49 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
-import CursorEffect from "@/components/CursorEffect";
+import { Bricolage_Grotesque, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-/* ─── Font Configuration ─────────────────────────────────────────── */
-const syne = Syne({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["600", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const plex = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["300", "400", "500"],
+  variable: "--font-plex",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  weight: ["400", "500"],
-  display: "swap",
-});
+const title = "Rebira Oli Negassa | Software and machine learning";
+const description =
+  "Final-year software engineering student at AASTU in Addis Ababa, working on machine learning and backend software.";
 
-/* ─── Site Metadata ──────────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Rebira Oli Negassa | Software Engineer",
-  description:
-    "Software Engineer specializing in AI/ML and backend systems. Building intelligent, scalable solutions from Addis Ababa, Ethiopia.",
-  keywords: [
-    "Rebira Oli Negassa",
-    "Software Engineer",
-    "AI",
-    "Machine Learning",
-    "Python",
-    "Django",
-    "Backend Engineer",
-    "Ethiopia",
-  ],
+  metadataBase: new URL("https://rebira-portfolio.vercel.app"),
+  title,
+  description,
   authors: [{ name: "Rebira Oli Negassa" }],
-  openGraph: {
-    title: "Rebira Oli Negassa | Software Engineer",
-    description:
-      "Software Engineer specializing in AI/ML and backend systems.",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Rebira Oli Negassa | Software Engineer",
-    description:
-      "Software Engineer specializing in AI/ML and backend systems.",
-  },
+  openGraph: { title, description, type: "website", locale: "en_US", url: "/" },
+  twitter: { card: "summary", title, description },
 };
+
+/* Sets the theme before the first paint, so the page never flashes. */
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}
-      >
-        <CursorEffect />
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${plex.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
