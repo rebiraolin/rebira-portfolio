@@ -1,5 +1,5 @@
 import Figure from "@/components/Figures";
-import { featured, projects, smaller, type Project } from "@/lib/content";
+import { current, featured, projects, type Project } from "@/lib/content";
 
 function CodeLink({ project }: { project: Pick<Project, "title" | "link" | "note"> }) {
   if (project.link)
@@ -12,6 +12,32 @@ function CodeLink({ project }: { project: Pick<Project, "title" | "link" | "note
   return project.note ? <span className="text-soft">{project.note}</span> : null;
 }
 
+function ProjectRow({ project: p }: { project: Project }) {
+  return (
+    <article
+      className="grid gap-x-16 gap-y-8 border-b border-line py-14 first-of-type:border-b-0 first-of-type:pt-0 last-of-type:border-b-0 md:grid-cols-[1.35fr_1fr] md:items-center"
+    >
+      <div>
+        <p className="text-soft">
+          {p.kind}. {p.when}.
+        </p>
+        <h3 className="mt-1.5 text-2xl font-bold sm:text-3xl">{p.title}</h3>
+        <p className="mt-4 max-w-[60ch]">{p.text}</p>
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <span className="text-soft">{p.tools}</span>
+          {p.demo && (
+            <a href={p.demo} target="_blank" rel="noopener" className="link">
+              Try the demo<span className="sr-only"> of {p.title}</span>
+            </a>
+          )}
+          <CodeLink project={p} />
+        </p>
+      </div>
+      {p.figure && <Figure name={p.figure} />}
+    </article>
+  );
+}
+
 export default function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className="border-t border-line py-20">
@@ -19,6 +45,10 @@ export default function Work() {
         <h2 id="work-title" className="mb-12 text-4xl font-bold sm:text-5xl">
           Work
         </h2>
+
+        {current.map((p) => (
+          <ProjectRow key={p.title} project={p} />
+        ))}
 
         <article id="fx" className="bg-surface p-6 sm:p-10">
           <p className="text-soft">
@@ -45,45 +75,8 @@ export default function Work() {
         </article>
 
         {projects.map((p) => (
-          <article
-            key={p.title}
-            className="grid gap-x-16 gap-y-8 border-b border-line py-14 last-of-type:border-b-0 md:grid-cols-[1.35fr_1fr] md:items-center"
-          >
-            <div>
-              <p className="text-soft">
-                {p.kind}. {p.when}.
-              </p>
-              <h3 className="mt-1.5 text-2xl font-bold sm:text-3xl">{p.title}</h3>
-              <p className="mt-4 max-w-[60ch]">{p.text}</p>
-              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                <span className="text-soft">{p.tools}</span>
-                {p.demo && (
-                  <a href={p.demo} target="_blank" rel="noopener" className="link">
-                    Try the demo<span className="sr-only"> of {p.title}</span>
-                  </a>
-                )}
-                <CodeLink project={p} />
-              </p>
-            </div>
-            {p.figure && <Figure name={p.figure} />}
-          </article>
+          <ProjectRow key={p.title} project={p} />
         ))}
-
-        <div className="grid gap-10 border-t border-line pt-12 md:grid-cols-2">
-          {smaller.map((p) => (
-            <div key={p.title}>
-              <h3 className="text-xl font-bold">{p.title}</h3>
-              <p className="mt-1 text-soft">
-                {p.kind}. {p.when}.
-              </p>
-              <p className="mt-3 max-w-[55ch]">{p.text}</p>
-              <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                <span className="text-soft">{p.tools}</span>
-                <CodeLink project={p} />
-              </p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

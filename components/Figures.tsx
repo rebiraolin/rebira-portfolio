@@ -100,31 +100,11 @@ function Contrastive() {
   );
 }
 
-function Cancer() {
-  return (
-    <div
-      role="img"
-      aria-label="32 dots, one for each malignant case in the test set. 31 are filled because the model found them, and one is marked as missed."
-      className="grid max-w-64 grid-cols-8 gap-2"
-    >
-      {Array.from({ length: 32 }, (_, i) => (
-        <span
-          key={i}
-          className={`aspect-square rounded-full border-2 ${
-            i === 31 ? "border-ink bg-sun" : "border-green bg-green"
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
-
 const figures: Record<FigureName, { draw: () => React.JSX.Element; caption: string }> = {
   path: { draw: Path, caption: "A made-up example of a learning path" },
   amharic: { draw: Amharic, caption: "Accuracy on articles it had not seen" },
   review: { draw: Review, caption: "Nothing reaches a patient unchecked" },
   contrastive: { draw: Contrastive, caption: "Accuracy without training labels. Scale starts at 94%" },
-  cancer: { draw: Cancer, caption: "31 of 32 cancers found, 1 missed" },
 };
 
 export default function Figure({ name }: { name: FigureName }) {
