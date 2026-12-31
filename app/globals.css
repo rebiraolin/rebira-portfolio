@@ -247,11 +247,6 @@ h3 {
   background: var(--sand);
 }
 .panel-mint {
-  --dot-1: var(--green);
-  --dot-2: #f5b921;
-  --dot-3: #e2572f;
-  --dot-4: #2b7ea6;
-  --dot-5: var(--ink);
   background: var(--mint);
 }
 
@@ -297,18 +292,11 @@ h3 {
     transition: opacity 0.6s ease-out, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .js .reveal:not([data-seen]) :is(.step, .bar, .dot, .chart-line, .chart-note) {
+  .js .reveal:not([data-seen]) :is(.step, .chart-line, .chart-note) {
     animation: none;
   }
   .js [data-seen] .step {
     animation: rise 0.55s calc(0.25s + var(--i) * 0.3s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  .js [data-seen] .bar {
-    transform-origin: left;
-    animation: grow 1s calc(0.3s + var(--i) * 0.25s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  .js [data-seen] .dot {
-    animation: gather 1.8s 0.6s cubic-bezier(0.6, 0, 0.2, 1) backwards;
   }
   .js [data-seen] .chart-line {
     animation: draw 2.2s 0.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
@@ -333,16 +321,6 @@ h3 {
 @keyframes trace {
   from {
     stroke-dashoffset: 1;
-  }
-}
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes gather {
-  from {
-    transform: translate(var(--dx), var(--dy));
   }
 }
 @keyframes draw {

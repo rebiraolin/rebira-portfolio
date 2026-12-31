@@ -16,8 +16,7 @@ export type FigureName =
   | "birr"
   | "platform"
   | "answer"
-  | "clusters"
-  | "bars";
+  | "features";
 
 export interface ProjectLink {
   href: string;
@@ -86,6 +85,18 @@ export const projects: Project[] = [
     code: repo("skill-management-system"),
   },
   {
+    id: "gpt2",
+    title: "What is inside GPT-2?",
+    kind: "Machine learning, started at iCog Labs",
+    when: "2026",
+    text: "GPT-2 turns every word into 768 numbers that mix many ideas together. I trained a small network, a sparse autoencoder, to split them into separate features, then checked whether a person can read them.",
+    point:
+      "38% of its features follow one clear word, against 3.4% for a standard method. My first score, 97%, was misleading. I found out why, corrected it and tested again.",
+    tools: "Python, PyTorch, Transformers",
+    figure: "features",
+    code: repo("gpt2-sparse-autoencoder"),
+  },
+  {
     id: "course",
     title: "AI Course Assistant",
     kind: "Software component design, team of six",
@@ -96,32 +107,6 @@ export const projects: Project[] = [
     tools: "Python, FastAPI, Docker, PostgreSQL, Qdrant, Redis, MCP",
     figure: "answer",
     code: repo("course-assistant"),
-  },
-  {
-    id: "contrastive",
-    title: "Contrastive Learning on MNIST",
-    kind: "Machine learning",
-    when: "2026",
-    text: "Can a network learn to tell digits apart without being told which is which? I trained one on pairs of changed images and tested three design choices.",
-    point: "Accuracy went from 94.6% to 98.0% across the four setups.",
-    tools: "PyTorch",
-    figure: "clusters",
-    demo: {
-      href: "https://colab.research.google.com/github/rebiraolin/contrastive-learning-mnist/blob/main/contrastive_learning_mnist.ipynb",
-      label: "Run it in Colab",
-    },
-    code: repo("contrastive-learning-mnist"),
-  },
-  {
-    id: "amharic",
-    title: "Amharic News Classifier",
-    kind: "iCog Labs internship",
-    when: "2026",
-    text: "Sorts Amharic news into six topics. I wrote the tokenizer, the Naive Bayes classifier and every metric from scratch in NumPy.",
-    point: "76.3% accuracy on 10,102 articles it had not seen.",
-    tools: "Python, NumPy",
-    figure: "bars",
-    code: repo("amharic-naive-bayes"),
   },
 ];
 
@@ -159,6 +144,21 @@ export const experience: Entry[] = [
     title: "Software Development Intern",
     place: "MMCY",
     text: "Worked full-time with one teammate to build and deploy the skill management platform, and presented prototypes to our supervisor.",
+  },
+];
+
+export const volunteering: Entry[] = [
+  {
+    when: "Dec 2026 to now",
+    title: "Technical Volunteer",
+    place: "Heart Attack Ethiopia",
+    text: "I support the technical side of the volunteer team that creates digital health content.",
+  },
+  {
+    when: "May 2025",
+    title: "Event Volunteer, AASTU Tech Fest",
+    place: "GDG On Campus AASTU",
+    text: "Volunteered at a campus event that brought students together with technology professionals and companies.",
   },
 ];
 

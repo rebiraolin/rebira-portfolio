@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import { education, experience, profile, skills, type Entry } from "@/lib/content";
+import { education, experience, profile, skills, volunteering, type Entry } from "@/lib/content";
 
 function Timeline({ title, entries }: { title?: string; entries: Entry[] }) {
   return (
@@ -34,6 +34,7 @@ export default function Background() {
         <p className="mt-7 max-w-[62ch] text-lg sm:text-xl sm:leading-relaxed">{profile}</p>
 
         <Timeline entries={experience} />
+        <Timeline title="Volunteering" entries={volunteering} />
 
         <h3 className="mb-6 mt-16 text-2xl font-bold sm:text-3xl">Skills</h3>
         <dl className="grid gap-x-14 md:grid-cols-2">

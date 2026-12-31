@@ -70,67 +70,30 @@ function Answer() {
   );
 }
 
-/* Dots start mixed and move into groups. Positions are fixed, not random, so
-   the server and the browser draw the same picture. */
-const GROUPS = [
-  [70, 60, "var(--dot-1)"],
-  [205, 45, "var(--dot-2)"],
-  [330, 75, "var(--dot-3)"],
-  [120, 165, "var(--dot-4)"],
-  [270, 175, "var(--dot-5)"],
-] as const;
-const dots = Array.from({ length: 90 }, (_, i) => {
-  const [cx, cy, fill] = GROUPS[i % 5];
-  const n = Math.floor(i / 5);
-  const turn = n * 2.4 + (i % 5);
-  const away = 9.5 * Math.sqrt(n);
-  const x = Math.round(cx + Math.cos(turn) * away);
-  const y = Math.round(cy + Math.sin(turn) * away * 0.85);
-  return { x, y, fill, dx: ((i * 83) % 380) + 10 - x, dy: ((i * 47) % 200) + 10 - y };
-});
-
-function Clusters() {
-  return (
-    <svg
-      viewBox="0 0 400 220"
-      className="block w-full"
-      role="img"
-      aria-label="Mixed coloured dots move apart into five groups"
-    >
-      {dots.map((d, i) => (
-        <circle
-          key={i}
-          cx={d.x}
-          cy={d.y}
-          r="5"
-          fill={d.fill}
-          className="dot"
-          style={{ "--dx": `${d.dx}px`, "--dy": `${d.dy}px` } as React.CSSProperties}
-        />
-      ))}
-    </svg>
-  );
-}
-
-function Bars() {
-  const rows = [
-    ["Always guessing the biggest topic", 40.7],
-    ["My classifier", 76.3],
+/* Real features from the project, with some of the words that switch them on. */
+function Features() {
+  const found = [
+    ["Storms", ["weakened", "striking", "struck"]],
+    ["Roads", ["Street", "Drive", "Road"]],
+    ["Chemicals", ["-ium", "-yl", "-ine"]],
+    ["After \u201cnot\u201d", ["emerged", "tested", "disclosed"]],
   ] as const;
   return (
-    <dl className="space-y-7">
-      {rows.map(([label, value], i) => (
-        <div key={label}>
-          <div className="flex items-baseline justify-between gap-4">
-            <dt>{label}</dt>
-            <dd className="font-display text-2xl font-bold tabular-nums">{value}%</dd>
-          </div>
-          <div className="mt-2 h-4 rounded-sm bg-[color-mix(in_srgb,var(--ink)_14%,transparent)]">
-            <div
-              style={{ ...order(i), width: `${value}%` }}
-              className={`bar h-full rounded-sm ${i ? "bg-ink" : "bg-soft"}`}
-            />
-          </div>
+    <dl className="space-y-5">
+      {found.map(([name, words], row) => (
+        <div key={name} className="grid gap-x-4 gap-y-2 sm:grid-cols-[7.5rem_1fr] sm:items-center">
+          <dt className="font-semibold">{name}</dt>
+          <dd className="flex flex-wrap gap-2">
+            {words.map((word, i) => (
+              <span
+                key={word}
+                style={order(row * 1.2 + i * 0.4)}
+                className="step rounded-md bg-surface px-3 py-1.5"
+              >
+                {word}
+              </span>
+            ))}
+          </dd>
         </div>
       ))}
     </dl>
@@ -145,8 +108,7 @@ const figures: Record<
   birr: { draw: BirrChart, panel: "panel-deep" },
   platform: { draw: Platform, panel: "panel-coral", caption: "Live demo, with made-up employees" },
   answer: { draw: Answer, panel: "panel-sand" },
-  clusters: { draw: Clusters, panel: "panel-mint", caption: "Illustration of the idea, not real data" },
-  bars: { draw: Bars, panel: "panel-sky", caption: "Accuracy on articles it had not seen" },
+  features: { draw: Features, panel: "panel-mint", caption: "Features it found, and words that switch them on" },
 };
 
 export default function Figure({ name }: { name: FigureName }) {
