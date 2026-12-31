@@ -2,10 +2,11 @@
 
 Live at [rebira-portfolio.vercel.app](https://rebira-portfolio.vercel.app).
 
-A single page built with Next.js, React and Tailwind CSS. The line at the top is
-the official price of one US dollar in Ethiopian birr from 2017 to 2026. It
-comes from my [exchange-rate study](https://github.com/rebiraolin/ethiopia-fx-analysis),
-which uses World Food Programme and Trading Economics data.
+![The first page of the portfolio](app/opengraph-image.png)
+
+A single page built with Next.js, React and Tailwind CSS: five projects, experience,
+volunteering and skills. Each project has a small picture that plays once when it scrolls
+into view. It works in light and dark mode, and respects reduced-motion settings.
 
 ## Run it
 
@@ -18,9 +19,9 @@ npm run dev
 
 | File | What it holds |
 |---|---|
-| `lib/content.ts` | All text: projects, experience, education, skills, links |
-| `lib/birr.ts` | The exchange-rate data, one value per week |
-| `app/globals.css` | Colours for light and dark, and the one animation |
+| `lib/content.ts` | All text: projects, experience, volunteering, education, skills, links |
+| `lib/birr.ts` | The birr rate, one value per week (World Food Programme, Trading Economics) |
+| `app/globals.css` | Colours for light and dark, and all the motion |
 | `components/` | One file per section, plus the chart and project figures |
 | `public/resume.pdf` | The CV behind the "Read my CV" button |
 
